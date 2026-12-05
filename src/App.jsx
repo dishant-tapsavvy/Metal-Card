@@ -580,11 +580,25 @@ export default function App() {
   }
 
   return (
-    <Routes>
-      <Route path="/q/:qrId" element={<ActivationPage />} />
-      <Route path="/admin/login" element={authenticated ? <Navigate to="/admin" replace /> : <LoginPage onLogin={() => { setAuthenticated(true); navigate('/admin', { replace: true }); }} />} />
-      <Route path="/admin" element={authenticated ? <Dashboard onLogout={logout} /> : <Navigate to="/admin/login" replace />} />
-      <Route path="*" element={<Navigate to={authenticated ? '/admin' : '/admin/login'} replace />} />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="/q/:qrId" element={<ActivationPage />} />
+        <Route path="/admin/login" element={authenticated ? <Navigate to="/admin" replace /> : <LoginPage onLogin={() => { setAuthenticated(true); navigate('/admin', { replace: true }); }} />} />
+        <Route path="/admin" element={authenticated ? <Dashboard onLogout={logout} /> : <Navigate to="/admin/login" replace />} />
+        <Route path="*" element={<Navigate to={authenticated ? '/admin' : '/admin/login'} replace />} />
+      </Routes>
+      <a
+        className="whatsapp-button"
+        href="https://wa.me/919819884421"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat with us on WhatsApp at +91 98198 84421"
+      >
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" d="M16.04 3C8.87 3 3.04 8.82 3.04 15.99c0 2.29.6 4.53 1.74 6.51L3 29l6.67-1.75a13 13 0 0 0 6.37 1.66h.01c7.16 0 13-5.83 13-13 0-3.47-1.35-6.73-3.81-9.19A12.91 12.91 0 0 0 16.04 3Zm0 23.7h-.01c-1.98 0-3.92-.53-5.62-1.54l-.4-.24-3.96 1.04 1.06-3.86-.26-.4a10.7 10.7 0 0 1-1.65-5.71C5.2 10.04 10.06 5.2 16.04 5.2c2.9 0 5.63 1.13 7.68 3.18a10.78 10.78 0 0 1 3.17 7.67c0 5.98-4.87 10.85-10.85 10.85Zm5.96-8.13c-.33-.17-1.94-.96-2.24-1.07-.3-.11-.52-.17-.74.17-.22.33-.85 1.07-1.04 1.29-.19.22-.39.25-.72.08-.33-.17-1.4-.52-2.67-1.65-.99-.88-1.65-1.97-1.84-2.3-.19-.33-.02-.51.14-.68.15-.15.33-.39.5-.58.17-.19.22-.33.33-.55.11-.22.05-.41-.03-.58-.08-.17-.74-1.78-1.02-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.58.08-.88.41-.3.33-1.15 1.12-1.15 2.74s1.18 3.18 1.34 3.4c.17.22 2.32 3.54 5.62 4.96.79.34 1.41.55 1.89.7.79.25 1.51.21 2.08.13.63-.09 1.94-.79 2.21-1.56.27-.77.27-1.43.19-1.56-.08-.14-.3-.22-.63-.39Z" />
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+    </>
   );
 }

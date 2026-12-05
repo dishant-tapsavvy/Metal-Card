@@ -1214,3 +1214,33 @@ textarea {
     display: none;
   }
 }
+
+.whatsapp-button {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 998;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 0 18px;
+  border-radius: 28px;
+  color: #fff;
+  background: #25d366;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .2);
+  font: 700 14px var(--font-sans);
+  transition: background .2s, transform .2s;
+}
+
+.whatsapp-button:hover {
+  color: #fff;
+  background: #1ebe5d;
+  transform: translateY(-2px);
+}
+
+.whatsapp-button svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+}
