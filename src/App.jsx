@@ -23,7 +23,7 @@ async function createQrJpeg(qrUrl, activationCode) {
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.drawImage(image, 20, 20, 760, 760);
   context.fillStyle = '#202b28';
-  context.font = '600 22px Arial, sans-serif';
+  context.font = '700 34px Arial, sans-serif';
   context.textAlign = 'center';
   context.fillText(`Activation code: ${activationCode}`, 400, 830);
 
@@ -447,10 +447,10 @@ function Dashboard({ onLogout }) {
           <button className="modal-close" onClick={() => setCreated(null)} aria-label="Close">×</button>
           <span className="eyebrow">YOUR QR IS READY</span>
           <h2 id="created-title">One more thing.</h2>
-          <p className="muted">Share this code and activation number with the person who will set its destination.</p>
+          <p className="muted">Share this code and activation code with the person who will set its destination.</p>
           <div className="modal-qr"><QRCodeSVG value={created.qrUrl} size={144} level="M" /></div>
           <div className="activation-code">
-            <div><span className="stat-label">ONE-TIME ACTIVATION CODE</span><strong>{created.activationCode}</strong></div>
+            <div><span className="stat-label">Activation code</span><strong>{created.activationCode}</strong></div>
             <button className="button button-outline copy-button" onClick={copyCode}>{copied ? 'Copied ✓' : 'Copy code'}</button>
           </div>
           <p className="modal-hint">Keep this code somewhere safe. An activated QR’s destination can be updated later from the admin panel.</p>
